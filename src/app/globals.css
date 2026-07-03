@@ -1,26 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================
+   BIJAK Design System — Tailwind v4
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Primary — Teal/Cyan brand */
+  --color-primary-700: #0E2B49;
+  --color-primary-600: #53ACBB;
+  --color-primary-500: #1750B0;
+  --color-primary-400: #F7E2BD;
+  --color-primary-300: #61E2BD;
+  --color-primary-200: #ED68BC;
+  --color-primary-100: #F6DB2C;
+  --color-primary-50:  #940E0D;
+
+  /* Neutral */
+  --color-neutral-700: #1F1F1F;
+  --color-neutral-600: #4B4B45;
+  --color-neutral-500: #8E8E8E;
+  --color-neutral-400: #CACACA;
+  --color-neutral-300: #E1E1E1;
+  --color-neutral-200: #EEEEEE;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-50:  #FAFAFA;
+
+  /* Semantic */
+  --color-danger-600:  #F64C4C;
+  --color-danger-100:  #FEF2F2;
+  --color-warning-600: #FFAC0D;
+  --color-warning-100: #FFFEFA;
+  --color-success-600: #47B960;
+  --color-success-100: #F2FAF5;
+  --color-info-600:    #3B82F9;
+  --color-info-100:    #F8FCFF;
+
+  /* NARA AI tutor */
+  --color-nara: #53ACBB;
+  --color-nara-light: #E8F7FA;
+
+  /* Fonts */
+  --font-display: 'Nunito', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Type scale */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   Base Styles
+   ============================================ */
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #1F1F1F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-primary-700);
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+
+/* ============================================
+   Button System
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.btn-lg  { padding: 14px 28px; font-size: var(--text-base); min-height: 52px; }
+.btn-md  { padding: 10px 20px; font-size: var(--text-sm);   min-height: 44px; }
+.btn-sm  { padding: 8px 16px;  font-size: var(--text-xs);   min-height: 36px; }
+
+/* Primary */
+.btn-primary {
+  background: var(--color-primary-600);
+  color: white;
+}
+.btn-primary:hover    { background: var(--color-primary-700); }
+.btn-primary:active   { background: #0a1f35; transform: scale(0.98); }
+.btn-primary:disabled { background: var(--color-neutral-400); color: var(--color-neutral-500); cursor: not-allowed; transform: none; }
+
+/* Secondary */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}
+.btn-secondary:hover  { background: var(--color-nara-light); }
+.btn-secondary:active { background: #d0eef3; transform: scale(0.98); }
+
+/* Danger */
+.btn-danger {
+  background: var(--color-danger-600);
+  color: white;
+}
+.btn-danger:hover  { background: #d93636; }
+.btn-danger:active { background: #c02020; transform: scale(0.98); }
+
+/* Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-neutral-600);
+}
+.btn-ghost:hover { background: var(--color-neutral-100); }
+
+/* ============================================
+   Card Base
+   ============================================ */
+
+.card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--color-neutral-200);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-elevated {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.card-interactive:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   Animations — respect reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Progress bar fill */
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+/* Pulse for NARA */
+@keyframes naraPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* ============================================
+   Scrollbar styling
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
+}
+
+/* ============================================
+   Safe area for mobile bottom nav
+   ============================================ */
+
+.pb-safe {
+  padding-bottom: max(80px, calc(80px + env(safe-area-inset-bottom)));
 }
